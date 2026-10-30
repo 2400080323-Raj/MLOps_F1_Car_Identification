@@ -1,0 +1,6 @@
+outs:
+- md5: f11d1eadad5a9c14893cb92305874c76.dir
+  size: 593673343
+  nfiles: 19053
+  hash: md5
+  path: F1.v1i.yolov8

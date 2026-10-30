@@ -1,0 +1,4 @@
+# files YOLO writes inside the dataset folder; must not count as dataset changes
+*.cache
+data.runtime.yaml
+preview/

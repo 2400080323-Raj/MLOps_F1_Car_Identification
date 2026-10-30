@@ -1,0 +1,14 @@
+stages:
+  train:
+    cmd: python src/train.py --data data/raw/F1.v1i.yolov8/data.yaml --epochs ${train.epochs} --imgsz ${train.imgsz} --batch ${train.batch} --lr0 ${train.lr0}
+    deps:
+      - src/train.py
+      - src/eval_utils.py
+      - data/raw/F1.v1i.yolov8
+    params:
+      - train
+    outs:
+      - weights/best.pt
+    metrics:
+      - outputs/metrics.json:
+          cache: false

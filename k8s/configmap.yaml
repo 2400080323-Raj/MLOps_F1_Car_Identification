@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: f1-analytics-config
+data:
+  MODEL_PATH: weights/best.pt
+  MODEL_VERSION: v1
+  VIDEO_SOURCE: data/sample/demo.mp4
+  IMGSZ: "416"
+  CONF: "0.25"
+  DEVICE: cpu
