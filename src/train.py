@@ -53,7 +53,7 @@ def parse_args():
 def git_commit() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], stderr=subprocess.DEVNULL, text=True).strip()
-    except Exception:
+    except (subprocess.SubprocessError, OSError):
         return "unknown"
 
 
@@ -161,7 +161,7 @@ def main():
             mv = mlflow.register_model(f"runs:/{run.info.run_id}/weights/best.pt", REGISTERED_MODEL)
             print(f"Registered model '{REGISTERED_MODEL}' version {mv.version}")
             mlflow.set_tag("registered_version", str(mv.version))
-        except Exception as e:  # registry is a nice-to-have; never lose a finished training run
+        except mlflow.exceptions.MlflowException as e:
             print(f"WARNING: model registry step failed ({e}); the run itself is logged.")
 
         out_w = Path(args.out_weights)

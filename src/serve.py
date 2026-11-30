@@ -22,6 +22,7 @@ import os
 import threading
 import time
 from pathlib import Path
+from typing import Annotated
 
 import cv2
 import numpy as np
@@ -148,7 +149,7 @@ def latest():
 
 
 @app.post("/predict")
-async def predict(file: UploadFile = File(...)):
+async def predict(file: Annotated[UploadFile, File()]):
     REQS.inc()
     raw = np.frombuffer(await file.read(), np.uint8)
     img = cv2.imdecode(raw, cv2.IMREAD_COLOR)

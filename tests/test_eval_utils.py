@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from eval_utils import compute_metrics, iou_matrix, load_yolo_labels  # noqa: E402
+from eval_utils import compute_metrics, iou_matrix, load_yolo_labels
 
 
 def boxes(*rows):
@@ -63,7 +63,7 @@ def test_load_yolo_labels(tmp_path):
 def test_assign_split_is_temporal_with_gaps():
     from prepare_dataset import assign_split
     dur = 100.0
-    seq = [assign_split(t, dur, (0.7, 0.2, 0.1), 2.0) for t in range(0, 100)]
+    seq = [assign_split(t, dur, (0.7, 0.2, 0.1), 2.0) for t in range(100)]
     assert seq[0] == "train" and seq[50] == "train"
     assert seq[80] == "val" and seq[95] == "test"
     assert None in seq                       # gap frames exist
