@@ -1,4 +1,4 @@
-"""Fine-tune YOLO on the three-class F1 dataset and evaluate the trained model.
+"""Fine-tune YOLO on the four-team F1 dataset and evaluate the trained model.
 
 What this script does:
 1. Fine-tunes YOLOv8n on the F1 training split.
@@ -8,7 +8,7 @@ What this script does:
 5. Saves weights/best.pt and outputs/metrics.json for DVC.
 
 Usage:
-    python src/train.py --data data/raw/F1.v1i.yolov8/data.yaml
+    python src/train.py --data data/raw/F1_new_check/data.yaml
 """
 
 from __future__ import annotations
@@ -120,8 +120,8 @@ def main():
             mlflow.log_artifact(str(stats_file), "dataset")
         mlflow.log_artifact(args.data, "dataset")
 
-        # Training and evaluation use the same three-class F1 dataset.
-        print("\n[1/2] Preparing three-class F1 model ...")
+        # Training and evaluation use the same four-team F1 dataset.
+        print("\n[1/2] Preparing four-team F1 model ...")
 
         # 2) fine-tune --------------------------------------------------------
         print("\n[1/2] Fine-tuning ...")
