@@ -19,7 +19,7 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_MODEL = ROOT / "runs" / "yolov8n-e10-img416" / "weights" / "best.pt"
+DEFAULT_MODEL = ROOT / "weights" / "f1-four-team-best.pt"
 METRICS_FILE = ROOT / "outputs" / "metrics.json"
 
 st.markdown(
