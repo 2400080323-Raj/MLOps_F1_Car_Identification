@@ -1,17 +1,14 @@
-"""Fine-tune YOLO on the F1 dataset, evaluate against the baseline, log everything to MLflow.
+"""Fine-tune YOLO on the three-class F1 dataset and evaluate the trained model.
 
-What this script does
-  1. evaluates the COCO-pretrained BASELINE on the test split (cars+trucks mapped to f1_car)
-  2. fine-tunes YOLO on the training split (CPU is fine: yolov8n, small images)
-  3. evaluates the FINE-TUNED model on the same test split with the same evaluator
-  4. logs parameters, per-epoch metrics, final metrics, weights and plots to MLflow
-  5. registers the model in the MLflow Model Registry and copies it to weights/best.pt
-  6. writes outputs/metrics.json (tracked by DVC) and prints a table for the report
+What this script does:
+1. Fine-tunes YOLOv8n on the F1 training split.
+2. Evaluates the trained model on the F1 test split.
+3. Logs parameters, metrics, weights and plots to MLflow.
+4. Registers the trained model in the MLflow Model Registry.
+5. Saves weights/best.pt and outputs/metrics.json for DVC.
 
-Usage (CPU laptop):
-    python src/train.py --data dataset/data.yaml --epochs 10 --imgsz 416 --batch 8
-View results:
-    mlflow ui --backend-store-uri sqlite:///mlflow.db        ->  http://127.0.0.1:5000
+Usage:
+    python src/train.py --data data/raw/F1.v1i.yolov8/data.yaml
 """
 
 from __future__ import annotations
@@ -37,7 +34,6 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data", default="data/raw/F1.v1i.yolov8/data.yaml")
     p.add_argument("--model", default="yolov8n.pt", help="starting weights for fine-tuning")
-    p.add_argument("--baseline", default="yolov8n.pt", help="weights evaluated as the baseline")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--imgsz", type=int, default=416)
     p.add_argument("--batch", type=int, default=8)
@@ -49,7 +45,6 @@ def parse_args():
     p.add_argument("--run-name", default="")
     p.add_argument("--op-conf", type=float, default=0.25, help="confidence used for precision/recall")
     p.add_argument("--eval-max-images", type=int, default=0, help="limit test images (0 = all)")
-    p.add_argument("--baseline-classes", type=int, nargs="+", default=[2, 7], help="COCO car/truck ids")
     p.add_argument("--out-weights", default="weights/best.pt")
     p.add_argument("--metrics-out", default="outputs/metrics.json")
     return p.parse_args()
@@ -111,7 +106,7 @@ def main():
     with mlflow.start_run(run_name=run_name) as run:
         stats_file = ds_dir / "stats.json"
         mlflow.log_params({
-            "model": args.model, "baseline": args.baseline, "epochs": args.epochs, "imgsz": args.imgsz,
+            "model": args.model, "epochs": args.epochs, "imgsz": args.imgsz,
             "batch": args.batch, "lr0": args.lr0, "device": args.device, "patience": args.patience,
             "op_conf": args.op_conf, "dataset_fingerprint": dataset_fingerprint(ds_dir),
         })

@@ -1,15 +1,15 @@
 .venv/
 __pycache__/
 *.pyc
-/yolov8*.pt
-/yolo11*.pt
-runs/
+.pytest_cache/
 mlruns/
-mlartifacts/
 mlflow.db
-data/sample/*
-!data/sample/.gitkeep
-outputs/*
-!outputs/.gitkeep
-!outputs/metrics.json
-data/raw/*.zip
+outputs/
+runs/
+*.mp4
+*.avi
+F1CarClassificationDL-main.zip
+# Local DVC configuration and dataset archives
+.dvc/config.local
+data/raw/F1.v1i.yolov8.zip
+F1CarClassificationDL-main.zip
